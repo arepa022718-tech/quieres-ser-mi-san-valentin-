@@ -1,0 +1,87 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff4e88, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.contenedor {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    width: 400px;
+}
+
+h1 {
+    color: #e6005c;
+}
+
+img {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 15px;
+    margin: 20px 0;
+    filter: contrast(120%) saturate(120%);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.botones {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:first-child {
+    background-color: #ff4e88;
+    color: white;
+}
+
+button:first-child:hover {
+    background-color: #e6005c;
+}
+
+#noBtn {
+    background-color: #555;
+    color: white;
+}
+
+#mensaje {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #e6005c;
+}
+
+/* ❤️ Corazones animados */
+
+.corazon {
+    position: fixed;
+    bottom: -50px;
+    animation: subir 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>San Valentín</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+
+    <img src="img/flores.png" alt="Flores románticas">
+
+    <div class="botones">
+        <button onclick="respuestaSi()">Sí 💖</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <p id="mensaje"></p>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    // 🔥 Botón NO se mueve dentro de la pantalla sin desaparecer
+    noBtn.addEventListener("mouseover", function() {
+
+        const anchoPantalla = window.innerWidth;
+        const altoPantalla = window.innerHeight;
+
+        const anchoBoton = noBtn.offsetWidth;
+        const altoBoton = noBtn.offsetHeight;
+
+        const nuevaX = Math.random() * (anchoPantalla - anchoBoton);
+        const nuevaY = Math.random() * (altoPantalla - altoBoton);
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = nuevaX + "px";
+        noBtn.style.top = nuevaY + "px";
+    });
+
+    // ❤️ Cuando dice que sí
+    function respuestaSi() {
+        document.getElementById("mensaje").innerHTML = "Sabía que dirías que sí 😊❤️";
+
+        // Crear corazones infinitos
+        setInterval(crearCorazon, 200);
+    }
+
+    function crearCorazon() {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "❤️";
+
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+        document.body.appendChild(corazon);
+
+        // Eliminar después de animarse (para no saturar memoria)
+        setTimeout(() => {
+            corazon.remove();
+        }, 5000);
+    }
+</script>
+
+</body>
+</html>
